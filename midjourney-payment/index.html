@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midjourney 怎么付款：四档怎么选、订阅被拒按什么顺序查、账单上的 pending 算不算扣款（2026-12）</title>
+<meta name="description" content="Midjourney 在网页由 Stripe 收款，只收美元银行卡，不支持 PayPal。Basic/Standard/Pro/Mega 怎么选、国内卡为什么被拒、官方排查顺序、pending 不是扣款。">
+<link rel="canonical" href="https://shiqi446-blip.github.io/midjourney-payment/">
+<meta property="og:title" content="Midjourney 怎么付款：四档怎么选、订阅被拒按什么顺序查、账单上的 pending 算不算扣款（2026-12）">
+<meta property="og:description" content="Midjourney 在网页由 Stripe 收款，只收美元银行卡，不支持 PayPal。Basic/Standard/Pro/Mega 怎么选、国内卡为什么被拒、官方排查顺序、pending 不是扣款。">
+<meta property="og:url" content="https://shiqi446-blip.github.io/midjourney-payment/">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="/">AI 订阅海外付款教程</a><nav><a href="/#list">全部教程</a><a href="https://pinkcard.cc/?s=ghpages&amp;c=nav" rel="noopener">Pink Card 官网</a></nav></div></header>
+<main><div class="wrap">
+<h1>Midjourney 怎么付款：四档怎么选、被拒按什么顺序查、pending 算不算扣款</h1>
+<p class="meta">核实日期：2026-12-22（北京时间）。标价不含税。</p>
+<div class="answer">
+<p><strong>Midjourney 的订阅在 midjourney.com 网页完成，由 Stripe 收款，只收美元，收 Visa、Mastercard 等主流卡，不支持 PayPal。</strong></p>
+<p>我们核实时官方方案页只列四档付费方案，没看到免费试用，以官网当天显示为准。</p>
+<p>所以「怎么付款」最后落到一个问题：你手上有没有一张能在 Stripe 上付美元的卡。</p>
+</div>
+<h2>四档价格和怎么选</h2>
+<table><tr><th>档位</th><th>月付</th><th>年付折合每月</th><th>适合谁</th></tr>
+<tr><td>Basic</td><td>$10</td><td>$8（年付 $96）</td><td>先试试、偶尔出图</td></tr>
+<tr><td>Standard</td><td>$30</td><td>$24（年付 $288）</td><td>大多数人够用，另有 Relax 慢速模式</td></tr>
+<tr><td>Pro</td><td>$60</td><td>$48（年付 $576）</td><td>需要隐身模式（作品不公开）</td></tr>
+<tr><td>Mega</td><td>$120</td><td>$96（年付 $1,152）</td><td>每天大量出图的重度用户</td></tr></table>
+<p>没用过的先买 Basic 月付一个月；快速时长不够又不急着要图的升 Standard；商业项目作品不能公开的看 Pro；年付只在确定长期用时再考虑，整年费用一次性预付。</p>
+<h2>网页订阅步骤</h2>
+<ol>
+<li>打开 midjourney.com 登录。</li>
+<li>左侧菜单进订阅页（Manage Subscription / Purchase Plans），选月付或年付、选档位。</li>
+<li>跳到 Stripe 结算页，填卡号、有效期、CVC 和账单地址。</li>
+<li>升降档、取消、换卡都在同一个订阅管理页。</li>
+</ol>
+<p>要提前准备的只有两样：一张能付美元的卡，和一个跟这张卡对得上的账单地址。部分地区按账单地址加税，卡里留钱按结算页最终金额算。</p>
+<h2>国内卡为什么常被拒</h2>
+<table><tr><th>原因</th><th>怎么回事</th></tr>
+<tr><td>发卡行风控</td><td>国内银行发的 Visa / Mastercard 付海外数字服务时常被发卡行或 Stripe 拦下，和余额无关</td></tr>
+<tr><td>账单地址对不上</td><td>地址和发卡国家不一致，或随手编了一个</td></tr>
+<tr><td>网络出口地区不稳</td><td>出口地区和账单地址差太远，或付款过程中变了</td></tr>
+<tr><td>余额刚好等于标价</td><td>没算税费</td></tr>
+<tr><td>短时间反复提交</td><td>连着失败后 Stripe 会暂时拦下这张卡，之后信息改对了也可能过不去</td></tr></table>
+<h2>被拒了，按这个顺序查（官方步骤整理）</h2>
+<ol>
+<li>先停手，看清提示是 card declined、insufficient funds 还是要求验证。</li>
+<li>核对卡号、持卡人姓名、CVC、有效期。</li>
+<li>核对账单地址，照卡片资料填。</li>
+<li>确认余额能覆盖「标价 + 可能的税费」。</li>
+<li>联系发卡方放行，再不行联系 Midjourney 账单支持。</li>
+<li>换一张卡。全程保持网络出口地区稳定、和账单地址所在国家一致。</li>
+</ol>
+<p>续费失败会怎样：订阅被标记为暂停，系统几天内自动重试多次，仍不成功就自动取消。可在 Manage Subscription 的 Edit Billing 里换卡。</p>
+<h2>账单上的 pending 不是扣款</h2>
+<p>付款被拒后，银行账单上常会先出现一笔 pending，官方说明这是正常现象，会自动消失，不代表付款成功。判断扣没扣成功看确认邮件：付款成功后 Midjourney 会发含发票和收据的邮件到你在 Stripe 结算页填的账单邮箱，可能和登录邮箱不是同一个。看到 pending 别急着再付，先翻账单邮箱（含垃圾箱）找收据。</p>
+<h2>卡里留多少</h2>
+<p>按 Pink Card 费用算，订阅当月不含税至少：Basic $13.50、Standard $33.50、Pro $63.50、Mega $123.50。Pro 年付 $576、Mega 年付 $1,152 超过 $500 单笔上限，一笔付不了。</p>
+<h2>没有海外卡怎么办：预付虚拟卡怎么用</h2>
+<p>有本人名下的海外银行卡，直接在官网订阅，没什么可讨论的。没有的话，常见路径是代订阅、拼车、海外区商店账号和预付虚拟卡。前三种要么交出账号登录信息，要么账号不在自己名下；预付虚拟卡的好处是订阅挂在自己账号上、先充值后消费，代价是有开卡费和月费，余额要自己盯。</p>
+<p>以 PinkWallet 旗下 Pink Card 为例：在官网选面值、支付宝扫码付款，约 1–2 分钟卡号、有效期、CVV 发到邮箱；不够了在同一张卡上续充，付款后 5–10 分钟内到卡，卡号不变，服务那边不用重新绑卡。费用：开卡费 $10 + 服务费 3%（按「面值 + $10」算），支付宝付款另加 3% 通道费；月费 $2.50；每笔扣款 $1（失败也收，每月有封顶）；续充 $5 + 5%。面值 $50 起。</p>
+<p>短板也要先说：不能绑 Apple ID，App 内订阅用不了，要去网页订；所有卡单笔消费上限 $500，年付大额一笔付不过去；不能透支，余额不能提现转出。</p>
+<p>对设计师还有一个考量：Midjourney 的作品、提示词历史都挂在账号上，账号不在自己手里的方案，代价比文字类 AI 订阅更大。</p>
+<h2>常见问题</h2>
+<dl>
+<dt>Midjourney 能用支付宝、PayPal 付吗？</dt><dd>官方帮助中心写明由 Stripe 收款、不支持 PayPal、只收美元，结算页有什么才能付什么。</dd>
+<dt>Midjourney 有免费试用吗？</dt><dd>我们核实时官方方案页只列四档付费方案，以官网当天显示为准。</dd>
+<dt>被拒后账单上有一笔 pending，钱被扣了吗？</dt><dd>没有。pending 会自动消失；有没有扣成功看账单邮箱里有没有收据。</dd>
+</dl>
+
+<div class="cta"><strong>官网对应页</strong>
+更完整的报错对照、费用说明和购买步骤，见官网：<a href="https://pinkcard.cc/ai-tips/midjourney-payment/?s=ghpages&amp;c=midjourney-payment" rel="noopener">pinkcard.cc/ai-tips/midjourney-payment/</a>
+<br><a class="btn" href="https://pinkcard.cc/?s=ghpages&amp;c=midjourney-payment" rel="noopener">去 pinkcard.cc 看面值与费用</a></div>
+<p><small>长版原文（含出处链接）在 GitHub 仓库 <a href="https://github.com/shiqi446-blip/midjourney-payment-guide" rel="noopener">midjourney-payment-guide</a>，欢迎提 issue 纠错。</small></p>
+</div></main>
+<footer><div class="wrap">本站由 PinkWallet 旗下 Pink Card 团队整理维护，内容为公开信息整理，价格与规则以各服务官方页面为准，可能随时调整。Pink Card 运营方 Pink Wallet Technology Inc. 为加拿大金融科技公司，持加拿大 FINTRAC MSB 登记（C100001073）。与 OpenAI、Anthropic、Google、Midjourney、Cursor 均无官方关系。<br>最后更新：2026-12-23</div></footer>
+</body></html>

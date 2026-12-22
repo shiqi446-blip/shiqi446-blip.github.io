@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Pro / Max / Ultra 国内怎么付款：三档怎么选、绑卡被拒查哪四项（2026-12）</title>
+<meta name="description" content="Claude 订阅只收银行卡，不收支付宝微信；Max 20x 已改名 Ultra。三档价格、三本账的区别、Stripe 核对的四项、卡里该留多少，一页讲清。">
+<link rel="canonical" href="https://shiqi446-blip.github.io/claude-pro-max-payment/">
+<meta property="og:title" content="Claude Pro / Max / Ultra 国内怎么付款：三档怎么选、绑卡被拒查哪四项（2026-12）">
+<meta property="og:description" content="Claude 订阅只收银行卡，不收支付宝微信；Max 20x 已改名 Ultra。三档价格、三本账的区别、Stripe 核对的四项、卡里该留多少，一页讲清。">
+<meta property="og:url" content="https://shiqi446-blip.github.io/claude-pro-max-payment/">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="/">AI 订阅海外付款教程</a><nav><a href="/#list">全部教程</a><a href="https://pinkcard.cc/?s=ghpages&amp;c=nav" rel="noopener">Pink Card 官网</a></nav></div></header>
+<main><div class="wrap">
+<h1>Claude Pro / Max / Ultra 国内怎么付款：三档怎么选、绑卡被拒查哪四项</h1>
+<p class="meta">核实日期：2026-12-19（北京时间）。标价不含税。</p>
+<div class="answer">
+<p><strong>Claude 的订阅只能用银行卡付，不收支付宝、微信；中国大陆银行发的卡大多在「发卡行国家」这一项就过不去。</strong></p>
+<p>能走通的只有一类办法：拿到一张境外发行、能付美元的卡，在 claude.ai 的 Billing 页绑卡。</p>
+<p>付款只是第一道坎。Anthropic 2026-11-12 起的支持地区政策不含中国大陆、香港、澳门，钱付出去不代表账号能长期正常使用。</p>
+</div>
+<h2>现在的三档：Pro、Max、Ultra</h2>
+<p>很多教程还写「Max 5x / Max 20x」，这套叫法已过时：老的 Max 20x 现在叫 Ultra，价格不变；原来的 Max 5x 就叫 Max。</p>
+<table><tr><th>档位</th><th>月价</th><th>计费</th><th>用量</th><th>附带</th></tr>
+<tr><td>Pro</td><td>$20</td><td>月付，或年付 $200</td><td>基准</td><td>含 Claude Code</td></tr>
+<tr><td>Max（原 Max 5x）</td><td>$100</td><td>只能月付</td><td>Pro 的 5 倍</td><td>含 Claude Code，每月另含 $100 API 额度</td></tr>
+<tr><td>Ultra（原 Max 20x）</td><td>$200</td><td>只能月付</td><td>每周是 Pro 的 10 倍</td><td>含 Claude Code，每月另含 $200 API 额度</td></tr></table>
+<p>怎么选：先从 Pro 开始；Claude Code 当主力、Pro 经常半天见底再升 Max；长时间跑 agent、多任务并行才轮到 Ultra。升级即时生效、按差价补扣，先低后高比一上来买最高档稳妥。</p>
+<h2>别把三本账混在一起</h2>
+<table><tr><th>付什么</th><th>在哪付</th><th>怎么扣</th></tr>
+<tr><td>订阅 Pro / Max / Ultra</td><td>claude.ai → Settings → Billing</td><td>按月（Pro 可按年）自动扣</td></tr>
+<tr><td>用量额度（usage credits）</td><td>claude.ai → Settings → Usage</td><td>订阅额度用完后按 API 价计费，先 Add funds 预充</td></tr>
+<tr><td>API 额度</td><td>Claude Console → Billing</td><td>预充按调用量扣，1 年过期、不退款</td></tr></table>
+<p>两个常见误会：Max / Ultra 送的 API 额度不能抵订阅费，要订满 7 天后绑 Console 组织才能领；Claude Code 包含在三档订阅里，不用另外绑卡。</p>
+<h2>绑卡被拒：Stripe 会核对的四项</h2>
+<ol>
+<li><strong>发卡行所在国家</strong>：按卡号前几位识别，大陆银行发的卡（含双币卡）大多在这项被拒，换浏览器、换时间都没用。</li>
+<li><strong>账单地址</strong>：国家、州/省、城市、邮编要和卡片登记信息一致。</li>
+<li><strong>网络出口所在地区</strong>：和卡片国家、账单地址分属不同国家时风控分数明显升高。</li>
+<li><strong>3DS 验证</strong>：弹窗加载不出、超时或中途关掉，结果同样是 declined。</li>
+</ol>
+<p>失败就停下，逐项核对后只再提交一遍。同一账号短时间连续被拒会在 Stripe 侧留下记录。还要记得<strong>标价不含税</strong>：Pro 标价 $20，实际扣到 $21–24 很常见，预付卡只比标价多一两美元就会在续费时被拒。</p>
+<h2>卡里至少留多少</h2>
+<p>按 Pink Card 费用（每笔 $1、月费 $2.50）算，不含税：Pro 至少 $23.50，可选 $50 面值；Max 至少 $103.50，可选 $110；Ultra 至少 $203.50，可选 $220。含税按结账页金额再往上加。</p>
+<h2>没有海外卡怎么办：预付虚拟卡怎么用</h2>
+<p>有本人名下的海外银行卡，直接在官网订阅，没什么可讨论的。没有的话，常见路径是代订阅、拼车、海外区商店账号和预付虚拟卡。前三种要么交出账号登录信息，要么账号不在自己名下；预付虚拟卡的好处是订阅挂在自己账号上、先充值后消费，代价是有开卡费和月费，余额要自己盯。</p>
+<p>以 PinkWallet 旗下 Pink Card 为例：在官网选面值、支付宝扫码付款，约 1–2 分钟卡号、有效期、CVV 发到邮箱；不够了在同一张卡上续充，付款后 5–10 分钟内到卡，卡号不变，服务那边不用重新绑卡。费用：开卡费 $10 + 服务费 3%（按「面值 + $10」算），支付宝付款另加 3% 通道费；月费 $2.50；每笔扣款 $1（失败也收，每月有封顶）；续充 $5 + 5%。面值 $50 起。</p>
+<p>短板也要先说：不能绑 Apple ID，App 内订阅用不了，要去网页订；所有卡单笔消费上限 $500，年付大额一笔付不过去；不能透支，余额不能提现转出。</p>
+<h2>常见问题</h2>
+<dl>
+<dt>Claude Pro 能用支付宝或微信付吗？</dt><dd>不能直接付。支付宝只能用在「买一张境外预付卡」这一步，之后仍是用卡在 Claude 付款。</dd>
+<dt>Claude Ultra 和 Max 20x 是一回事吗？</dt><dd>是。Ultra 每月 $200，就是原来的 Max 20x；Max 就是原来的 5x，每月 $100。两档都只能按月付。</dd>
+<dt>订了 Max，Claude Code 还要另外付钱吗？</dt><dd>不用，三档订阅都包含 Claude Code。只有用 API Key 调模型才是另外的账单。</dd>
+<dt>Claude 续费失败怎么办？</dt><dd>最常见是余额低于「标价 + 税 + 手续费」。先补余额，再到 Billing 页手动重试；不用了记得取消，卡里没钱不等于订阅结束。</dd>
+</dl>
+
+<div class="cta"><strong>官网对应页</strong>
+更完整的报错对照、费用说明和购买步骤，见官网：<a href="https://pinkcard.cc/ai-tips/claude-bind-card/?s=ghpages&amp;c=claude-pro-max-payment" rel="noopener">pinkcard.cc/ai-tips/claude-bind-card/</a>
+<br><a class="btn" href="https://pinkcard.cc/?s=ghpages&amp;c=claude-pro-max-payment" rel="noopener">去 pinkcard.cc 看面值与费用</a></div>
+<p><small>长版原文（含出处链接）在 GitHub 仓库 <a href="https://github.com/shiqi446-blip/claude-pro-max-payment" rel="noopener">claude-pro-max-payment</a>，欢迎提 issue 纠错。</small></p>
+</div></main>
+<footer><div class="wrap">本站由 PinkWallet 旗下 Pink Card 团队整理维护，内容为公开信息整理，价格与规则以各服务官方页面为准，可能随时调整。Pink Card 运营方 Pink Wallet Technology Inc. 为加拿大金融科技公司，持加拿大 FINTRAC MSB 登记（C100001073）。与 OpenAI、Anthropic、Google、Midjourney、Cursor 均无官方关系。<br>最后更新：2026-12-23</div></footer>
+</body></html>

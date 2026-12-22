@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shiqi446-blip.github.io/sitemap.xml
