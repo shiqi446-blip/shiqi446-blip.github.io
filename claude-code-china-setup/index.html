@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code 怎么开通：从地区到付款四关（2026-12）</title>
+<meta name="description" content="写给中文开发者的 Claude Code 开通顺序：先确认地区在支持名单里，再用官方一行命令安装、浏览器登录，最后选 Pro / Max / Ultra 订阅还是 Console 预付额度。每一关都有一条自检命令。">
+<link rel="canonical" href="https://shiqi446-blip.github.io/claude-code-china-setup/">
+<meta property="og:title" content="Claude Code 怎么开通：从地区到付款四关（2026-12）">
+<meta property="og:description" content="写给中文开发者的 Claude Code 开通顺序：先确认地区在支持名单里，再用官方一行命令安装、浏览器登录，最后选 Pro / Max / Ultra 订阅还是 Console 预付额度。每一关都有一条自检命令。">
+<meta property="og:url" content="https://shiqi446-blip.github.io/claude-code-china-setup/">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="/">AI 订阅海外付款教程</a><nav><a href="/#list">全部教程</a><a href="https://pinkcard.cc/?s=ghpages&amp;c=nav" rel="noopener">Pink Card 官网</a></nav></div></header>
+<main><div class="wrap">
+<h1>Claude Code 怎么开通：从地区到付款四关</h1>
+<div class="answer"><p><strong>一共四关，顺序别乱：</strong>先确认所在地区在 Anthropic 支持名单里，再用官方一行命令安装，在浏览器里登录，最后决定用 Pro / Max 订阅还是 Console 预付额度付钱。每一关都有一条命令或一个页面能自己验证过没过。</p></div>
+<p>一搜 Claude Code 教程，有的让先装 Node.js，有的让先去 Console 建 API Key，有的说订了 Pro 就能用；真动手时常常是装好了登不上，或者登上了跑两句就提示额度不够，不知道该去哪儿交钱。下面按官方文档把四关拆开，每关只讲要做什么、怎么判断过了。</p>
+<p><img src="images/four-gates.png" alt="Claude Code 开通四关：地区、安装、登录、付款，每关一条自检" style="max-width:100%;height:auto"></p>
+<h2>第一关：地区</h2>
+<p>Anthropic 的支持地区名单同时管 Claude.ai、Claude Code 和 API，没列出的一律不支持；中国大陆、香港、澳门不在名单里，台湾、新加坡、日本在。没过的表现是报 <code>App unavailable in region</code> 或收到没有正文的 403，后面三关做什么都白搭，怎么处理本文不讨论。</p>
+<h2>第二关：安装</h2>
+<p>官方推荐原生安装，不依赖 Node.js，后台自动更新：macOS / Linux / WSL 运行 <code>curl -fsSL https://claude.ai/install.sh | bash</code>，Windows PowerShell 运行 <code>irm https://claude.ai/install.ps1 | iex</code>。Homebrew 和 WinGet 也能装但不会自动更新；只有 npm 装法才要求 Node.js 18 以上。过关标志：新开终端运行 <code>claude --version</code> 打印出版本号。</p>
+<h2>第三关：登录</h2>
+<p>在项目目录运行 <code>claude</code>，浏览器里登录，终端出现 <code>Login successful</code> 即过关。免费版 claude.ai 不含 Claude Code，个人开发者要么订 Pro、Max、Ultra 之一，要么用 Console 账号。电脑上设过 <code>ANTHROPIC_API_KEY</code> 的要注意：一旦同意使用，就算订了 Max 也按 API 单价从 Console 扣；<code>/status</code> 能看当前走的是哪种登录。</p>
+<h2>第四关：付款</h2>
+<p><img src="images/two-billing-routes.png" alt="订阅和 Console 两条付款路线：各在哪儿付、额度各能用在哪" style="max-width:100%;height:auto"></p>
+<ul>
+<li><strong>订阅</strong>：Pro 月付 $20（年付折合 $17）、Max $100、Ultra $200，三档都含 Claude Code；用量和网页版、IDE 插件共用一份，Pro / Max 有每 5 小时和每周上限。</li>
+<li><strong>Console 预付额度</strong>：先买后用，可设自动补充，一年过期、不可退；Max / Ultra 每月附赠的 API 额度不能在 Claude Code 里用。</li>
+<li>两边的结账页都是填卡号，帮助中心原文 "we only accept credit or debit cards"，没有支付宝、微信入口。</li>
+</ul>
+<h2>常见问题</h2>
+<dl>
+<dt>必须先去 Console 建一个 API Key 吗？</dt><dd>不用。订阅用户直接浏览器登录；Console 用户新版本也推荐直接用 Console 账号登录，不生成 Key。</dd>
+<dt>任务跑到一半额度到顶，会直接被掐断吗？</dt><dd>不会立刻断，官方有「Usage limit reached · wrapping up」的收尾机制，Pro 每个每周周期最多一次。</dd>
+</dl>
+<div class="cta"><strong>官网对应页</strong>
+安装报错对照表、Windows 原生还是 WSL、登录到期怎么续，见官网长文：<a href="https://pinkcard.cc/ai-tips/claude-code-china-setup-guide/?s=ghpages&amp;c=claude-code-china-setup" rel="noopener">pinkcard.cc/ai-tips/claude-code-china-setup-guide/</a>
+<br><a class="btn" href="https://pinkcard.cc/?s=ghpages&amp;c=claude-code-china-setup" rel="noopener">去 pinkcard.cc 看面值与费用</a></div>
+<p><small>长版原文（含费用说明和出处链接）在 GitHub 仓库 <a href="https://github.com/shiqi446-blip/claude-code-china-setup" rel="noopener">claude-code-china-setup</a>，欢迎提 issue 纠错。</small></p>
+</div></main>
+<footer><div class="wrap">本站由 PinkWallet 旗下 Pink Card 团队整理维护，内容为公开信息整理，价格与规则以各服务官方页面为准，可能随时调整。Pink Card 运营方 Pink Wallet Technology Inc. 为加拿大金融科技公司，持加拿大 FINTRAC MSB 登记（C100001073）。与 OpenAI、Anthropic、Google、Midjourney、Cursor 均无官方关系。<br>最后更新：2026-12-25</div></footer>
+</body></html>
