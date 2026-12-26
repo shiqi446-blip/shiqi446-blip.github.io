@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenRouter 报 402：先分清是哪一种「钱不够」（2026-12）</title>
+<meta name="description" content="OpenRouter 返回 402 时看 error.metadata.limit_source：账户余额、单个 Key 上限、在途预算三种情况处理方法不同；附免费模型每日次数和自动充值扣卡没成功时怎么查。">
+<link rel="canonical" href="https://shiqi446-blip.github.io/openrouter-402-credits/">
+<meta property="og:title" content="OpenRouter 报 402：先分清是哪一种「钱不够」（2026-12）">
+<meta property="og:description" content="OpenRouter 返回 402 时看 error.metadata.limit_source：账户余额、单个 Key 上限、在途预算三种情况处理方法不同；附免费模型每日次数和自动充值扣卡没成功时怎么查。">
+<meta property="og:url" content="https://shiqi446-blip.github.io/openrouter-402-credits/">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="/">AI 订阅海外付款教程</a><nav><a href="/#list">全部教程</a><a href="https://pinkcard.cc/?s=ghpages&amp;c=nav" rel="noopener">Pink Card 官网</a></nav></div></header>
+<main><div class="wrap">
+<h1>OpenRouter 报 402：先分清是哪一种「钱不够」</h1>
+<div class="answer"><p><strong>402 不一定是账户没钱了。</strong>先看返回里的 <code>error.metadata.limit_source</code>：只有 <code>openrouter_credits</code> 需要充值，另外两种充值也没用。</p></div>
+<p>脚本跑得好好的，某一刻开始成片返回 402。很多人马上去 Credits 页再充一笔，充完还是 402——卡住的是另外两道闸门之一。</p>
+<h2>三种 402 分别怎么处理</h2>
+<p><img src="images/402-limit-source.png" alt="OpenRouter 402 排查：limit_source 的三个值各自去哪里处理" style="max-width:100%;height:auto"></p>
+<ul>
+<li><strong>余额（credits）</strong>：充值后先确认余额回到 0 以上再重跑，负余额会先抵掉一部分。</li>
+<li><strong>Key 上限（key_limit）</strong>：在 Keys 页给单个 Key 设的上限，调高或换 Key；这一类有时返回 403，处理方法一样。</li>
+<li><strong>在途预算（in_flight_budget）</strong>：按预估花费算，长上下文请求并发越多越容易撞上；按 <code>Retry-After</code> 等待后降并发。</li>
+</ul>
+<h2>免费模型和自动充值</h2>
+<p>带 <code>:free</code> 的模型每分钟 20 次；累计买过的 credits 不到 10 每天 50 次，买满 10 提到每天 1000 次，失败请求也计入。余额为负时免费模型同样被 402 拦下。</p>
+<p><img src="images/auto-recharge-chain.png" alt="自动充值链路：余额低于阈值、扣绑定的卡、卡这一侧通过才到账" style="max-width:100%;height:auto"></p>
+<p>自动充值要能离线扣款的付款方式，一般要绑卡。开了仍然 402 且 <code>limit_source</code> 是 <code>openrouter_credits</code>，多半是卡那一侧没过：余额不够、单笔超上限或当天累计额度用满，补钱或调额度后下次触发阈值会再扣。</p>
+<h2>常见问题</h2>
+<dl>
+<dt>能直接用支付宝充值吗？</dt><dd>手动充值可以：账单国家为中国大陆、香港、台湾、日本、新加坡或美国，且关掉「Send me invoices」时结账页会出现支付宝。</dd>
+<dt>充多了能退吗？</dt><dd>未用的 credits 只能在付款后 24 小时内申请退款，刷卡手续费不退。</dd>
+</dl>
+<div class="cta"><strong>官网对应页</strong>
+OpenRouter 付款方式、手续费、入口步骤和被拒排查，见官网长文：<a href="https://pinkcard.cc/ai-tips/openrouter-payment/?s=ghpages&amp;c=openrouter-402-credits" rel="noopener">pinkcard.cc/ai-tips/openrouter-payment/</a>
+<br><a class="btn" href="https://pinkcard.cc/?s=ghpages&amp;c=openrouter-402-credits" rel="noopener">去 pinkcard.cc 看面值与费用</a></div>
+<p><small>长版原文（含费用说明和出处链接）在 GitHub 仓库 <a href="https://github.com/shiqi446-blip/openrouter-402-credits" rel="noopener">openrouter-402-credits</a>，欢迎提 issue 纠错。</small></p>
+</div></main>
+<footer><div class="wrap">本站由 PinkWallet 旗下 Pink Card 团队整理维护，内容为公开信息整理，价格与规则以各服务官方页面为准，可能随时调整。Pink Card 运营方 Pink Wallet Technology Inc. 为加拿大金融科技公司，持加拿大 FINTRAC MSB 登记（C100001073）。与 OpenAI、Anthropic、Google、Midjourney、Cursor、Suno、OpenRouter 均无官方关系。<br>最后更新：2026-12-27</div></footer>
+</body></html>
